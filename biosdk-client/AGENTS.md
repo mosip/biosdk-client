@@ -1,6 +1,6 @@
 # Java (`biosdk-client/`)
 
-`Client_V_1_0` HTTP `IBioApiV2` `1.4.1-SNAPSHOT`. `kernel-core` 1.4.1-SNAPSHOT compile. `spring-boot-jackson2`. No `kernel-bom`.
+`Client_V_1_0` HTTP `IBioApiV2` `1.4.1-SNAPSHOT`. `kernel-core` and `kernel-biometrics-api` 1.4.1-SNAPSHOT. `spring-boot-jackson2`. No `kernel-bom`.
 
 `mvn clean install "-Dgpg.skip=true"` · quote `-D` in PowerShell. `build.bat|sh` `init|test|all`. Unset `mosip_biosdk_service` for tests. `:9098`. No BioSDK server.
 

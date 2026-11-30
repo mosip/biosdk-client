@@ -38,6 +38,9 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.module.afterburner.AfterburnerModule;
 
 import io.mosip.biosdk.client.config.LoggerConfig;
+import io.mosip.biosdk.client.jackson.BirBinaryJsonMixin;
+import io.mosip.biosdk.client.jackson.BirBuilderBinaryJsonMixin;
+import io.mosip.kernel.biometrics.entities.BIR;
 import io.mosip.kernel.core.logger.spi.Logger;
 
 /**
@@ -97,6 +100,8 @@ public final class Util {
 	 */
 	private static ObjectMapper createObjectMapper() {
 		ObjectMapper objectMapper = new ObjectMapper();
+		objectMapper.addMixIn(BIR.class, BirBinaryJsonMixin.class);
+		objectMapper.addMixIn(BIR.BIRBuilder.class, BirBuilderBinaryJsonMixin.class);
 		objectMapper.registerModule(new AfterburnerModule());
 		objectMapper.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
 		objectMapper.disable(SerializationFeature.FAIL_ON_EMPTY_BEANS);

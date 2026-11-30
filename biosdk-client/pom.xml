@@ -67,7 +67,7 @@
 
 		<!-- ── MOSIP (kernel + commons folded into kernel-core; no kernel-bom) ─ -->
 		<kernel.core.version>1.4.1-SNAPSHOT</kernel.core.version>
-		<mosip.biometrics.util.version>1.4.0-SNAPSHOT</mosip.biometrics.util.version>
+		<mosip.biometrics.util.version>1.4.1-SNAPSHOT</mosip.biometrics.util.version>
 	</properties>
 
 	<!-- Versions only. Spring/httpclient5/jackson2 come from Boot parent. -->
@@ -364,7 +364,7 @@
 				</exclusion>
 			</exclusions>
 		</dependency>
-		<!-- Test: JUnit 5 + MockWebServer :9098. gson is test-only. Vintage engine excluded. -->
+		<!-- Test: JUnit 5 + MockWebServer :9098. gson is test-only. Vintage engine excluded so JUnit 4 is compile-only (MockWebServer 4 extends ExternalResource). -->
 		<dependency>
 			<groupId>com.google.code.gson</groupId>
 			<artifactId>gson</artifactId>
@@ -385,12 +385,6 @@
 			<groupId>com.squareup.okhttp3</groupId>
 			<artifactId>mockwebserver</artifactId>
 			<scope>test</scope>
-			<exclusions>
-				<exclusion>
-					<groupId>junit</groupId>
-					<artifactId>junit</artifactId>
-				</exclusion>
-			</exclusions>
 		</dependency>
 	</dependencies>
 
