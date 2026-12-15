@@ -22,7 +22,7 @@ Functional spec: [Biometric SDK](https://docs.mosip.io/1.2.0/biometrics/biometri
 | Item | Value |
 |------|--------|
 | Artifact | `io.mosip.biosdk:biosdk-client` |
-| JDK / Boot | **21** / Spring Boot **4.1.1** (Framework 7) |
+| JDK / Boot | **21** / Spring Boot as declared in [pom.xml](pom.xml) |
 | Main type | `io.mosip.biosdk.client.impl.spec_1_0.Client_V_1_0` |
 | SPI | `IBioApiV2` (`kernel-biometrics-api`) |
 | HTTP | Apache HttpClient **5** + `RestTemplate`, `HttpEntity(HttpHeaders)` |
@@ -247,8 +247,13 @@ Host services load the **fat JAR** via `loader.path`, not this module as a Sprin
 set -e
 echo "Installing Bio-SDK client.."
 export work_dir_env=/
-cp biosdk-client-*.jar $work_dir_env
-export loader_path_env=biosdk-client-1.4.1-SNAPSHOT-jar-with-dependencies.jar
+set -- biosdk-client-*-jar-with-dependencies.jar
+if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then
+  echo "Expected exactly one BioSDK Client JAR with dependencies." >&2
+  exit 1
+fi
+cp "$1" "$work_dir_env"
+export loader_path_env="$1"
 echo "Installing Bio-SDK client completed."
 ```
 
@@ -256,11 +261,11 @@ echo "Installing Bio-SDK client completed."
 
 Place in the same folder:
 
-- `biosdk-client-x.x.x-jar-with-dependencies.jar`
+- The latest `biosdk-client-*-jar-with-dependencies.jar` from your build
 - `install.sh`
 
 ```text
-zip biosdk.zip biosdk-client-x.x.x-jar-with-dependencies.jar install.sh
+zip biosdk.zip biosdk-client-*-jar-with-dependencies.jar install.sh
 ```
 
 Deploy the zip to the artifactory / biosdk-service `biosdk_zip_file_path` flow. Infra: [mosip-infra](https://github.com/mosip/mosip-infra).
