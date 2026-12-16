@@ -13,6 +13,7 @@ import io.mosip.biosdk.client.config.LoggerConfig;
 import io.mosip.kernel.biometrics.model.MatchDecision;
 
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -21,18 +22,30 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+@EnabledIfSystemProperty(named = "biosdk.real.server", matches = "true")
 class ClientRealServerTest {
 
 	private static final String REAL_SERVER_URL = "http://localhost:9099/biosdk-service";
+	private static final String SDK_SERVICE_PROPERTY = "mosip_biosdk_service";
 	private static Logger logger = LoggerConfig.logConfig(ClientRealServerTest.class);
+	private static String previousSdkServiceUrl;
 
 	private Client_V_1_0 client;
 	private BiometricRecord sampleRecord;
 
 	@BeforeAll
 	static void configureRealServer() {
-		System.setProperty("mosip_biosdk_service", REAL_SERVER_URL);
-		System.out.println("✅ Using real BioSDK server: " + REAL_SERVER_URL);
+		previousSdkServiceUrl = System.setProperty(SDK_SERVICE_PROPERTY, REAL_SERVER_URL);
+		logger.info("Using real BioSDK server: {}", REAL_SERVER_URL);
+	}
+
+	@AfterAll
+	static void restoreSdkServiceUrl() {
+		if (previousSdkServiceUrl == null) {
+			System.clearProperty(SDK_SERVICE_PROPERTY);
+		} else {
+			System.setProperty(SDK_SERVICE_PROPERTY, previousSdkServiceUrl);
+		}
 	}
 
 	@BeforeEach
@@ -76,10 +89,10 @@ class ClientRealServerTest {
 		sampleRecord.setSegments(Collections.singletonList(bir));
 	}
 
-	//@Test
+	@Test
 	@Order(0)
 	@DisplayName("Test init() loads URLs, sets config params, and returns SDKInfo")
-	void testInit() throws Exception {
+	void should_returnSdkInfoAndSetConfigProperty_when_initializedWithConfig() throws Exception {
 		Map<String, String> initParams = new HashMap<>();
 		// Ensure default URL is present (code falls back to default when format not specified)
 		initParams.put("format.url.default", REAL_SERVER_URL);
@@ -99,10 +112,10 @@ class ClientRealServerTest {
 		assertEquals("sampleValue", System.getProperty("sampleKey"), "Config parameter should be set as system property");
 	}
 
-	//@Test
+	@Test
 	@Order(1)
 	@DisplayName("Test extractTemplate() with real server")
-	void testExtractTemplate() throws Exception {
+	void should_returnTemplateSegments_when_extractingFromFingerprint() throws Exception {
 		List<BiometricType> modalities = Collections.singletonList(BiometricType.FINGER);
 		Response<BiometricRecord> response = client.extractTemplate(sampleRecord, modalities, null);
 
@@ -112,10 +125,10 @@ class ClientRealServerTest {
 		logger.info("✅ extractTemplate returned: {}", response);
 	}
 
-	//@Test
+	@Test
 	@Order(2)
 	@DisplayName("Test segment() with real server")
-	void testSegment() throws Exception {
+	void should_returnBiometricRecord_when_segmentingFingerprint() throws Exception {
 		List<BiometricType> modalities = Collections.singletonList(BiometricType.FINGER);
 		Response<BiometricRecord> response = client.segment(sampleRecord, modalities, null);
 
@@ -124,10 +137,10 @@ class ClientRealServerTest {
 		logger.info("✅ segment returned: {}", response);
 	}
 
-	//@Test
+	@Test
 	@Order(3)
 	@DisplayName("Test convertFormatV2() with real server")
-	void testConvertFormatV2() throws Exception {
+	void should_returnBiometricRecord_when_convertingFingerprintToPng() throws Exception {
 		Map<String, String> sourceParams = new HashMap<>();
 		Map<String, String> targetParams = new HashMap<>();
 
@@ -145,10 +158,10 @@ class ClientRealServerTest {
 		logger.info("✅ convertFormatV2 returned: {}", response);
 	}
 
-	//@Test
+	@Test
 	@Order(4)
 	@DisplayName("Test match() with real server")
-	void testMatch() throws Exception {
+	void should_returnMatchDecisions_when_matchingFingerprintAgainstGallery() throws Exception {
 		// Prepare gallery with one record (could duplicate sample for testing)
 		BiometricRecord galleryRecord = new BiometricRecord();
 		galleryRecord.setSegments(sampleRecord.getSegments());
@@ -171,10 +184,10 @@ class ClientRealServerTest {
 		logger.info("✅ match response: {}", Arrays.toString(response.getResponse()));
 	}
 
-	//@Test
+	@Test
 	@Order(5)
 	@DisplayName("Test checkQuality() with real server")
-	void testCheckQuality() throws Exception {
+	void should_returnQualityCheck_when_checkingFingerprintQuality() throws Exception {
 		Response<QualityCheck> response = client.checkQuality(
 				sampleRecord,
 				Collections.singletonList(BiometricType.FINGER),
