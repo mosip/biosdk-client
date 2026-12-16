@@ -1,5 +1,5 @@
 @echo off
-setlocal EnableExtensions EnableDelayedExpansion
+setlocal EnableExtensions DisableDelayedExpansion
 REM Maven package / test wrapper (library — no process). Linux / macOS / Git Bash: use build.sh
 REM
 REM   build.bat init | test | all
@@ -10,15 +10,19 @@ set "MODULE=biosdk-client"
 
 set "CMD=%~1"
 if "%CMD%"=="" goto :usage
-if /I "%CMD%"=="-h" goto :usage
-if /I "%CMD%"=="--help" goto :usage
-if /I "%CMD%"=="help" goto :usage
+if /I "%CMD%"=="-h" goto :help
+if /I "%CMD%"=="--help" goto :help
+if /I "%CMD%"=="help" goto :help
 if /I "%CMD%"=="init" goto :init
 if /I "%CMD%"=="test" goto :test
 if /I "%CMD%"=="all" goto :all
 
 echo error: unknown command '%CMD%'
 goto :usage
+
+:help
+call :usage
+exit /b 0
 
 :usage
 echo biosdk-client Maven wrapper ^(library — unit tests on MockWebServer :9098^)

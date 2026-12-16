@@ -12,7 +12,7 @@ MOZILLA PUBLIC LICENSE 2.0 COMPONENTS:
 
 APACHE LICENSE 2.0 COMPONENTS:
 • Spring Framework / Spring Boot 4.1.1 - Copyright © 2002-2026 VMware, Inc.
-• Jackson JSON Processor 2.22.2 - Copyright 2007-, Tatu Saloranta
+• Jackson JSON Processor 2.21.5 - Copyright 2007-, Tatu Saloranta
 • Apache Commons Libraries - Copyright 2001-2026 The Apache Software Foundation
 • Apache HttpClient 5 - Copyright 1999-2026 The Apache Software Foundation
 • Gson - Copyright 2008 Google Inc.

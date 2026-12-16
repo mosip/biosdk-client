@@ -20,6 +20,7 @@ import org.apache.hc.client5.http.impl.classic.HttpClients;
 import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManagerBuilder;
 import org.apache.hc.client5.http.ssl.DefaultClientTlsStrategy;
 import org.apache.hc.client5.http.ssl.DefaultHostnameVerifier;
+import org.apache.hc.client5.http.ssl.HostnameVerificationPolicy;
 import org.apache.hc.client5.http.ssl.NoopHostnameVerifier;
 import org.apache.hc.core5.ssl.SSLContexts;
 import org.apache.hc.core5.util.Timeout;
@@ -191,7 +192,8 @@ public final class Util {
 						.loadTrustMaterial(null, (chain, authType) -> true)
 						.build();
 				managerBuilder.setTlsSocketStrategy(
-						new DefaultClientTlsStrategy(sslContext, NoopHostnameVerifier.INSTANCE));
+						new DefaultClientTlsStrategy(sslContext, HostnameVerificationPolicy.CLIENT,
+								NoopHostnameVerifier.INSTANCE));
 			} else {
 				managerBuilder.setTlsSocketStrategy(new DefaultClientTlsStrategy(SSLContexts.createSystemDefault(),
 						new DefaultHostnameVerifier()));

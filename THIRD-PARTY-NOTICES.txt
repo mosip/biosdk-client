@@ -31,27 +31,31 @@ Package: org.springframework:spring-web (Spring Framework 7 / Boot 4.1.1)
 Homepage: https://spring.io/projects/spring-framework
 
 Package: com.fasterxml.jackson.core:jackson-annotations
-Version: 2.22
+Version: 2.21
 Homepage: https://github.com/FasterXML/jackson-annotations
 
 Package: com.fasterxml.jackson.core:jackson-databind
-Version: 2.22.2
+Version: 2.21.5
 Homepage: https://github.com/FasterXML/jackson-databind
 
 Package: com.fasterxml.jackson.core:jackson-core
-Version: 2.22.2
+Version: 2.21.5
 Homepage: https://github.com/FasterXML/jackson-core
 
 Package: com.fasterxml.jackson.datatype:jackson-datatype-jsr310
-Version: 2.22.2
+Version: 2.21.5
+Homepage: https://github.com/FasterXML/jackson-modules-java8
+
+Package: com.fasterxml.jackson.datatype:jackson-datatype-jdk8
+Version: 2.21.5
+Homepage: https://github.com/FasterXML/jackson-modules-java8
+
+Package: com.fasterxml.jackson.module:jackson-module-parameter-names
+Version: 2.21.5
 Homepage: https://github.com/FasterXML/jackson-modules-java8
 
 Package: com.fasterxml.jackson.module:jackson-module-afterburner
-Version: 2.22.2
-Homepage: https://github.com/FasterXML/jackson-modules-base
-
-Package: com.fasterxml.jackson.module:jackson-module-jaxb-annotations
-Version: 2.22.2
+Version: 2.21.5
 Homepage: https://github.com/FasterXML/jackson-modules-base
 
 Package: org.apache.httpcomponents.client5:httpclient5
